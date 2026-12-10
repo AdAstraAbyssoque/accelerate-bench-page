@@ -29,6 +29,6 @@
   },
   {
     "question": "How can I run it on my own agent?",
-    "answer": "31 of the 32 tasks are public on Harbor Hub and run with one command, without an access request. The full release on Hugging Face adds the ICON task and per-file checksums; it asks you to sign in and submit a short access form, and access is granted automatically. Both need Docker on a Linux x86-64 host; the website and the GitHub guide give the commands."
+    "answer": "All 32 tasks are public on Harbor Hub (@v1.1-rc2) and run with one command, without an access request; ICON fetches and SHA-256-verifies its official grid automatically during Docker build. The full 32-task release archive on Hugging Face adds pinned per-file checksums and auto-approves after a short access form. Both need Docker on a Linux x86-64 host; the website and the GitHub guide give the commands."
   }
 ]

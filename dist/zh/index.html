@@ -6,7 +6,8 @@
 <link rel="alternate" hreflang="en" href="https://acceleratebench.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://acceleratebench.com/zh/">
 <link rel="alternate" hreflang="x-default" href="https://acceleratebench.com/">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=20261123-pages"><link rel="stylesheet" href="/zh/style.css">
+<meta name="theme-color" content="white">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign"><link rel="stylesheet" href="/zh/style.css?v=20261210-hydesign">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,7 +95,7 @@
           "name": "怎么在自己的智能体上跑？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "32 个任务中有 31 个公开在 Harbor Hub 上，一条命令即可运行，无需申请。Hugging Face 上的完整版本额外包含 ICON 任务和每个文件的校验和，需登录并填写一份简短的访问表单，提交后自动开通。两者都需要 Linux x86-64 主机上的 Docker，具体命令见官网和 GitHub 说明。"
+            "text": "全部 32 个任务均已公开在 Harbor Hub（@v1.1-rc2），一条命令即可运行，无需申请（ICON 会在 Docker 构建阶段自动从官方源下载并校验网格文件）。Hugging Face 上的完整 32 题发布包额外包含每个文件的校验和，登录并填写一份简短的访问表单后自动开通。两者都需要 Linux x86-64 主机上的 Docker，具体命令见官网和 GitHub 说明。"
           }
         }
       ]
@@ -127,7 +128,7 @@
 <li><h3>Score@1 怎么算？包括编译时间吗？</h3><p>每个任务的得分是最终程序节省的基线运行时间比例：结果正确且快 2 倍得 0.5 分，结果错误或没有有效耗时得 0 分。Score@1 是 32 个任务上这一得分的平均，每个任务取一次计分运行。计时按各任务规定的流程进行，不含一次性准备和构建；构建时间单独报告。</p></li>
 <li><h3>评测了哪些智能体？谁得分最高？</h3><p>1.1 版评测了 16 个编程智能体，每个都是模型加运行框架的组合：GPT-6 Astra、GPT-6.1 Sol 和 GPT-6.1 Terra 使用 Codex，其余模型使用 Claude Code。使用 Claude Code 的 Claude Sonnet 5.5 得分最高，为 67.4%；其次是 Claude Opus 5.5，为 59.4%，它有 3 次运行被模型提供方的安全系统中止，按失败计。每个智能体在每个任务上只跑一次，分数相差几个点的智能体不能据此排序。完整排行榜见 acceleratebench.com。</p></li>
 <li><h3>包含哪些科学计算应用？</h3><p>32 个任务分属 8 个领域：分子模拟与电子结构（GROMACS、LAMMPS、GPAW、Quantum ESPRESSO、SIESTA）；流体、大气与海洋（Fluidity、ICON、MPAS-A、NEMO、OpenFOAM、Palabos、SU2）；输运、等离子体与天文（OpenMC、ShengBTE、VPIC、PRESTO）；生物信息与系统发育（ABySS、MHM2、MrBayes、wtdbg2）；数值计算、张量与图（HPCG 衍生、HPL 衍生、NUFFT 成像、Tucker 重构、图稀疏化、miniVite）；量子线路（QuEST、QiboTN）；机器学习（分页 LM 生成、ThunderSVM）；科学 I/O（DataLife、IO500 衍生）。每个任务固定分配 4 或 8 个 CPU 核。</p></li>
-<li><h3>怎么在自己的智能体上跑？</h3><p>32 个任务中有 31 个公开在 Harbor Hub 上，一条命令即可运行，无需申请。Hugging Face 上的完整版本额外包含 ICON 任务和每个文件的校验和，需登录并填写一份简短的访问表单，提交后自动开通。两者都需要 Linux x86-64 主机上的 Docker，具体命令见官网和 GitHub 说明。</p></li></ol></section>
+<li><h3>怎么在自己的智能体上跑？</h3><p>全部 32 个任务均已公开在 Harbor Hub（@v1.1-rc2），一条命令即可运行，无需申请（ICON 会在 Docker 构建阶段自动从官方源下载并校验网格文件）。Hugging Face 上的完整 32 题发布包额外包含每个文件的校验和，登录并填写一份简短的访问表单后自动开通。两者都需要 Linux x86-64 主机上的 Docker，具体命令见官网和 GitHub 说明。</p></li></ol></section>
 <section id="leaderboard" aria-labelledby="rank-title"><h2 id="rank-title">排行榜</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rank-title"><table aria-labelledby="rank-title" aria-describedby="rank-note">
 <thead><tr><th scope="col">#</th><th scope="col">模型</th><th scope="col">运行框架</th><th scope="col">Score@1</th><th scope="col">GM</th><th scope="col">A₁.₂₅</th><th scope="col">A₂</th></tr></thead>

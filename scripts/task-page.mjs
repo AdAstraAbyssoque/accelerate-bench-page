@@ -34,7 +34,8 @@ export function taskPage(task, models, copy, site) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=20261123-pages">
+<meta name="theme-color" content="white">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign">
 <script type="application/ld+json">
 ${JSON.stringify(schema, null, 2).replaceAll('<', '\\u003c')}
 </script></head>

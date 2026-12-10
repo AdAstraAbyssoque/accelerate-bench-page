@@ -1,17 +1,44 @@
-import {esc, format, modelIcon, modelLabel, rankRow, taskCard, taskMeta, taskResults} from './render.mjs?v=20261123-pages';
+import {esc, format, modelIcon, modelLabel, rankRow, taskCard, taskMeta, taskResults} from './render.mjs?v=20261210-hydesign';
 const $ = selector => document.querySelector(selector);
 const shortAreas = ['Molecules & materials','Fluids & atmosphere','Transport & astronomy','Bioinformatics','Numerics & graphs','Quantum circuits','Machine learning','Scientific I/O'];
 const sortLabels = {score:'Score@1',gm:'GM',a125:'A₁.₂₅',a2:'A₂'};
 let data, metric = 'score';
 const heroAgents=['Claude Opus 5.5','GPT-6 Astra','DeepSeek-V4-Pro'];
+
+function vendorId(name) {
+ if (name.startsWith('Claude')) return 'claude';
+ if (name.startsWith('GPT')) return 'openai';
+ if (name.startsWith('Hy')) return 'hy';
+ if (name.startsWith('Kimi')) return 'kimi';
+ if (name.startsWith('DeepSeek')) return 'deepseek';
+ if (name.startsWith('GLM')) return 'glm';
+ if (name.startsWith('Grok')) return 'xai';
+ if (name.startsWith('Gemini')) return 'gemini';
+ return 'other';
+}
+
+function vendorBarColors(models) {
+ const seen = {};
+ return models.map(m => {
+  const v = vendorId(m.name);
+  seen[v] = (seen[v] || 0) + 1;
+  if (v === 'other') return 'var(--chart-other)';
+  const tier = seen[v] === 1 ? '' : `-${Math.min(seen[v], 3)}`;
+  return `var(--chart-${v}${tier}-block)`;
+ });
+}
+
 function renderHero() {
- $('#hero-ranks').innerHTML=data.models.filter(m=>heroAgents.includes(m.name)).map(m=>`<div class="hero-rank">${modelIcon(m.name)}<span class="rank-name">${esc(m.name)}</span><strong>${m.score.toFixed(1)}%</strong><div class="mini-track" aria-hidden="true"><div class="mini-fill" style="width:${m.score}%"></div></div></div>`).join('');
+ const selected = data.models.filter(m=>heroAgents.includes(m.name));
+ const colors = vendorBarColors(selected);
+ $('#hero-ranks').innerHTML=selected.map((m,i)=>`<div class="hero-rank">${modelIcon(m.name)}<span class="rank-name">${esc(m.name)}</span><strong>${m.score.toFixed(1)}%</strong><div class="mini-track" aria-hidden="true"><div class="mini-fill" style="width:${m.score}%;--bar-color:${colors[i]}"></div></div></div>`).join('');
 }
 function renderResults() {
  const rows=[...data.models].sort((a,b)=>b[metric]-a[metric]);
  $('#rank-rows').innerHTML=rows.map(rankRow).join('');
  const max=Math.max(...rows.map(m=>m[metric]));
- $('#leaderboard-chart').innerHTML=rows.map(m=>`<div class="bar-row">${modelLabel(m.name,m.stopped_tasks)}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${m[metric]/max*100}%"></div></div><span class="bar-value">${format(m[metric],metric)}</span></div>`).join('');
+ const colors = vendorBarColors(rows);
+ $('#leaderboard-chart').innerHTML=rows.map((m,i)=>`<div class="bar-row">${modelLabel(m.name,m.stopped_tasks)}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${m[metric]/max*100}%;--bar-color:${colors[i]}"></div></div><span class="bar-value">${format(m[metric],metric)}</span></div>`).join('');
  document.querySelectorAll('[data-sort]').forEach(b=>{const selected=b.dataset.sort===metric;b.parentElement.removeAttribute('aria-sort');if(selected)b.parentElement.setAttribute('aria-sort','descending');b.textContent=sortLabels[b.dataset.sort]+(selected?' ↓':' ↕');});
  $('#metric').value=metric;
 }

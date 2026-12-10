@@ -91,7 +91,8 @@ export function zhPage(data, site) {
 <link rel="alternate" hreflang="en" href="${site}/">
 <link rel="alternate" hreflang="zh-CN" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${site}/">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/style.css?v=20261123-pages"><link rel="stylesheet" href="/zh/style.css">
+<meta name="theme-color" content="white">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign"><link rel="stylesheet" href="/zh/style.css?v=20261210-hydesign">
 <script type="application/ld+json">
 ${JSON.stringify({'@context':'https://schema.org', '@graph':graph}, null, 2).replaceAll('<','\\u003c')}
 </script></head><body>
