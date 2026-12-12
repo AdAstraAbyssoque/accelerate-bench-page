@@ -6,8 +6,8 @@ import json,re
 from urllib.robotparser import RobotFileParser
 root=Path(__file__).resolve().parents[1]/'dist'
 data=json.loads((root/'assets/results.json').read_text())
-assert len(data['tasks'])==32 and len(data['models'])==16
-assert all(len(t['rewards_percent'])==16 for t in data['tasks'])
+assert len(data['tasks'])==32 and len(data['models'])==20
+assert all(len(t['rewards_percent'])==20 for t in data['tasks'])
 assert [a['name'] for a in data['authors']]==['Bowen Liu','Yuhan Li','Nuo Chen','Weile Luo','Miao Peng','Qintong Zhang','Qifan Zhang','Jia Li','Ziqi Gao','Lydell Huang']
 assert all((1 in a['affiliations']) == (a['name'] not in ['Jia Li','Ziqi Gao']) for a in data['authors'])
 base = 'https://acceleratebench.com/'
@@ -58,7 +58,7 @@ for p in root.rglob('*'):
  if p.suffix in ['.html','.css','.js','.mjs','.json','.svg','.md','.txt']:
   s=p.read_text()
   assert not re.search(r'/Users/|/dockerdata|/taijifs|\.woa\.com|sk-[A-Za-z0-9]{24}',s),p
-print(f'PASS: 32 tasks, 16 models, author affiliations, {len(refs)} asset references and public-source scan.')
+print(f'PASS: 32 tasks, 20 models, author affiliations, {len(refs)} asset references and public-source scan.')
 
 # Metadata must agree with the deployed canonical host and the reported authors.
 from xml.etree import ElementTree
@@ -181,8 +181,9 @@ models = sorted(data['models'], key=lambda model: -model['score'])
 def verify_rows(rows):
     assert len(rows) == len(models)
     for index, (row, model) in enumerate(zip(rows, models), 1):
+        marks = ('†' if model['stopped_tasks'] else '') + ('‡' if model.get('runs', 1) > 1 else '')
         expected = [
-            f'{index:02}', model['name'] + ('†' if model['stopped_tasks'] else ''),
+            f'{index:02}', model['name'] + marks,
             model['harness'], f"{model['score']:.1f}%", f"{model['gm']:.2f}×",
             f"{model['a125']:.1f}%", f"{model['a2']:.1f}%"
         ]
@@ -205,7 +206,7 @@ for index, (wrapper, task) in enumerate(zip(cards, data['tasks']), 1):
     assert meta['cpus'] == task['cpus'] and meta['memory_mb'] / 1024 == task['memory_gib']
     resources = card.find(".//div[@class='task-card-foot']/span")
     assert visible(resources) == f"{task['cpus']} CPUs · {task['memory_gib']} GiB", task['id']
-print('PASS: 16 static seven-column leaderboard rows, 32 task cards, Dataset JSON-LD and sitemap dates.')
+print('PASS: 20 static seven-column leaderboard rows, 32 task cards, Dataset JSON-LD and sitemap dates.')
 
 faq_source = json.loads((root.parent/'scripts/faq.json').read_text())
 copy = json.loads((root.parent/'scripts/task-pages-copy.json').read_text())
@@ -293,10 +294,11 @@ for page in pages:
         value = 'Failed correctness' if reward is None else f'{reward:.1f}%'
         if model['name'] in task['stopped_agents']:
             value = 'Stopped by the provider’s safety system (scored as a failure)'
-        expected.append([model['name'], value])
+        marks = '‡' if model.get('runs', 1) > 1 else ''
+        expected.append([model['name'] + marks, value])
     assert actual == expected, page
 print(f'PASS: {len(pages)} HTML pages and their JSON-LD, eight matching FAQ pairs, '
-      f'32 task parameter sets and 512 ordered rewards. Task title/description maxima '
+      f'32 task parameter sets and 640 ordered rewards. Task title/description maxima '
       f'{longest_title}/{longest_description}. Exact scholarly title preserved ({len(data["title"])} characters).')
 
 # With --messaging, check a coordinator's current master copy as well as the
@@ -390,5 +392,5 @@ for line in robots_text.splitlines():
         assert not value.strip(), line
 assert robots.site_maps() == [base+'sitemap.xml']
 assert all(robots.can_fetch(agent, url) for agent in agents for url in [*urls, base+'llms.txt', base+'assets/results.json'])
-print(f'PASS: zh metadata, body, 8 visible/structured FAQ pairs, 16 leaderboard rows, 32 task links; '
+print(f'PASS: zh metadata, body, 8 visible/structured FAQ pairs, 20 leaderboard rows, 32 task links; '
       f'bidirectional hreflang, {len(llms_links)} llms.txt destinations, sitemap and access for {len(agents)} crawlers.')

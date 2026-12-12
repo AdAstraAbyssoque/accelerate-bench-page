@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HPL-derived optimization task | Accelerate Bench</title>
-<meta name="description" content="The HPL-derived task solves a dense linear system using MPI. Results of 16 coding agents, with the workload and correctness checks.">
+<meta name="description" content="The HPL-derived task solves a dense linear system using MPI. Results of 20 coding agents, with the workload and correctness checks.">
 <link rel="canonical" href="https://acceleratebench.com/tasks/hpl-dense-lu/">
 <meta name="theme-color" content="white">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
       "@id": "https://acceleratebench.com/tasks/hpl-dense-lu/",
       "url": "https://acceleratebench.com/tasks/hpl-dense-lu/",
       "name": "HPL-derived optimization task | Accelerate Bench",
-      "description": "The HPL-derived task solves a dense linear system using MPI. Results of 16 coding agents, with the workload and correctness checks.",
+      "description": "The HPL-derived task solves a dense linear system using MPI. Results of 20 coding agents, with the workload and correctness checks.",
       "isPartOf": {
         "@id": "https://acceleratebench.com/#website"
       },
@@ -55,12 +55,16 @@
 <div class="task-contract"><div><h2>Workload</h2><p>The application loads and distributes the prescribed matrix and right-hand side, solves the system and exports the full vector.</p></div>
 <div><h2>Correctness</h2><p>The verifier checks the exported solution against the known solution and measures its residual.</p></div>
 <div><h2>Timing</h2><p>Timing covers MPI startup, data loading and distribution, the solve, full result export and shutdown.</p></div></div>
-<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">First-run rewards on benchmark v1.1, from the data behind paper Table 1, rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>23.1%</td></tr>
+<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>23.1%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/gemini-color.svg" alt="" width="20" height="20"><span>Gemini-4-Neon<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>24.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Opus 5.5</span></span></td><td>26.2%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/minimax-color.svg" alt="" width="20" height="20"><span>MiniMax-M4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>22.1%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.1 Sol</span></span></td><td>25.1%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>33.4%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6 Astra</span></span></td><td>20.3%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Preview</span></span></td><td>17.3%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4</span></span></td><td>41.9%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Flash<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>41.6%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/kimi.svg" alt="" width="20" height="20"><span>Kimi K3</span></span></td><td>50.4%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/deepseek-color.svg" alt="" width="20" height="20"><span>DeepSeek-V4.1-Flash-1017</span></span></td><td>19.7%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.3</span></span></td><td>70.1%</td></tr>

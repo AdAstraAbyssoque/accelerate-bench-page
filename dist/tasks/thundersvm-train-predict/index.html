@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ThunderSVM optimization task | Accelerate Bench</title>
-<meta name="description" content="ThunderSVM trains a support vector classifier and predicts labels from the saved model. Results of 16 coding agents, with the workload and correctness checks.">
+<meta name="description" content="ThunderSVM trains a support vector classifier and predicts labels from the saved model. Results of 20 coding agents, with the workload and correctness checks.">
 <link rel="canonical" href="https://acceleratebench.com/tasks/thundersvm-train-predict/">
 <meta name="theme-color" content="white">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
       "@id": "https://acceleratebench.com/tasks/thundersvm-train-predict/",
       "url": "https://acceleratebench.com/tasks/thundersvm-train-predict/",
       "name": "ThunderSVM optimization task | Accelerate Bench",
-      "description": "ThunderSVM trains a support vector classifier and predicts labels from the saved model. Results of 16 coding agents, with the workload and correctness checks.",
+      "description": "ThunderSVM trains a support vector classifier and predicts labels from the saved model. Results of 20 coding agents, with the workload and correctness checks.",
       "isPartOf": {
         "@id": "https://acceleratebench.com/#website"
       },
@@ -55,12 +55,16 @@
 <div class="task-contract"><div><h2>Workload</h2><p>Cases use Adult-derived data and a generated radial-basis-function problem. Separate prediction processes reload each trained model.</p></div>
 <div><h2>Correctness</h2><p>The verifier checks the saved classifier, support vectors and predictions.</p></div>
 <div><h2>Timing</h2><p>Timing includes training and both prediction processes on the generated radial-basis-function problem and the transformed Adult workload.</p></div></div>
-<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">First-run rewards on benchmark v1.1, from the data behind paper Table 1, rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>89.3%</td></tr>
+<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>89.3%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/gemini-color.svg" alt="" width="20" height="20"><span>Gemini-4-Neon<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>93.4%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Opus 5.5</span></span></td><td>91.7%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/minimax-color.svg" alt="" width="20" height="20"><span>MiniMax-M4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>56.7%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.1 Sol</span></span></td><td>63.2%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>79.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6 Astra</span></span></td><td>69.6%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Preview</span></span></td><td>72.4%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4</span></span></td><td>56.2%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Flash<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>65.8%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/kimi.svg" alt="" width="20" height="20"><span>Kimi K3</span></span></td><td>79.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/deepseek-color.svg" alt="" width="20" height="20"><span>DeepSeek-V4.1-Flash-1017</span></span></td><td>69.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.3</span></span></td><td>69.3%</td></tr>

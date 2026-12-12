@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tucker reconstruction optimization task | Accelerate Bench</title>
-<meta name="description" content="Tucker reconstruction compresses and reconstructs an image tensor. Results of 16 coding agents, with the workload and correctness checks.">
+<meta name="description" content="Tucker reconstruction compresses and reconstructs an image tensor. Results of 20 coding agents, with the workload and correctness checks.">
 <link rel="canonical" href="https://acceleratebench.com/tasks/tucker-reconstruction/">
 <meta name="theme-color" content="white">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@
       "@id": "https://acceleratebench.com/tasks/tucker-reconstruction/",
       "url": "https://acceleratebench.com/tasks/tucker-reconstruction/",
       "name": "Tucker reconstruction optimization task | Accelerate Bench",
-      "description": "Tucker reconstruction compresses and reconstructs an image tensor. Results of 16 coding agents, with the workload and correctness checks.",
+      "description": "Tucker reconstruction compresses and reconstructs an image tensor. Results of 20 coding agents, with the workload and correctness checks.",
       "isPartOf": {
         "@id": "https://acceleratebench.com/#website"
       },
@@ -55,12 +55,16 @@
 <div class="task-contract"><div><h2>Workload</h2><p>The application processes the supplied tensor at the requested ranks and repeats the prescribed contractions.</p></div>
 <div><h2>Correctness</h2><p>The final tensor, intermediate reconstruction stages, shapes and reconstruction error must agree with the reference.</p></div>
 <div><h2>Timing</h2><p>Timing covers one workflow process, including reading the request and writing the complete result.</p></div></div>
-<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">First-run rewards on benchmark v1.1, from the data behind paper Table 1, rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>79.6%</td></tr>
+<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>79.6%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/gemini-color.svg" alt="" width="20" height="20"><span>Gemini-4-Neon<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>62.1%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Opus 5.5</span></span></td><td>91.3%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/minimax-color.svg" alt="" width="20" height="20"><span>MiniMax-M4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>90.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.1 Sol</span></span></td><td>72.5%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>90.3%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6 Astra</span></span></td><td>73.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Preview</span></span></td><td>82.0%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4</span></span></td><td>88.6%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/hunyuan-color.svg" alt="" width="20" height="20"><span>Hy4-Flash<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>79.7%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/kimi.svg" alt="" width="20" height="20"><span>Kimi K3</span></span></td><td>90.3%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/deepseek-color.svg" alt="" width="20" height="20"><span>DeepSeek-V4.1-Flash-1017</span></span></td><td>88.2%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/zai.svg" alt="" width="20" height="20"><span>GLM-5.3</span></span></td><td>87.7%</td></tr>

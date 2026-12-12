@@ -1,10 +1,10 @@
 {
   "templates": {
     "title": "{name} optimization task | Accelerate Bench",
-    "description": "{summary} Results of 16 coding agents, with the workload and correctness checks.",
+    "description": "{summary} Results of 20 coding agents, with the workload and correctness checks.",
     "subtitle": "Accelerate Bench task · {area}",
     "taskLink": "{name} task page",
-    "descriptionShort": "{summary} Results of 16 coding agents."
+    "descriptionShort": "{summary} Results of 20 coding agents."
   },
   "labels": {
     "workload": "Workload",

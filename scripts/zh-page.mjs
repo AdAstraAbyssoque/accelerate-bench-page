@@ -28,11 +28,15 @@ function interpolate(template, fields) {
 
 function leaderboard(data) {
   const {tasks, models, selection} = data;
+  const postPaper = models.filter(m => (m.runs ?? 1) > 1);
   const fields = {
     table: data.sources.leaderboard.match(/Table (\d+)/)[1],
     version: selection.benchmark_version, agents: models.length, tasks: tasks.length,
-    outcomes: tasks.length * models.length, omitted: selection.not_listed.join('、')
+    post_paper: postPaper.length, omitted: selection.not_listed.join('、')
   };
+  const runsNote = postPaper.length ? interpolate(ui.post_paper_note, {
+    version: selection.benchmark_version, models: postPaper.map(m => m.name).join('、')
+  }) : '';
   const notes = new Map();
   const rows = [...models].sort((a, b) => b.score - a.score).map((model, index) => {
     if (model.stopped_tasks.length) {
@@ -42,14 +46,18 @@ function leaderboard(data) {
         score: selection.score_on_other_tasks[model.name]
       }));
     }
-    return rankRow(model, index, {root: '/', stoppedNote: notes.get(model.name)});
+    return rankRow(model, index, {root: '/', stoppedNote: notes.get(model.name), runsNote});
   });
   const caption = esc(interpolate(ui.caption, fields)).replace('Aτ', 'A<sub>τ</sub>');
+  const footnotes = [
+    ...[...notes.values()].map(n => '<sup>†</sup>' + esc(n)),
+    ...(runsNote ? ['<sup>‡</sup>' + esc(runsNote)] : [])
+  ].join(' ');
   return `<section id="leaderboard" aria-labelledby="rank-title"><h2 id="rank-title">${esc(ui.leaderboard)}</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rank-title"><table aria-labelledby="rank-title" aria-describedby="rank-note">
 <thead><tr>${ui.headers.split('、').map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
 <tbody id="rank-rows">${rows.join('\n')}</tbody></table></div>
-<p class="caption" id="rank-note">${caption} ${[...notes.values()].map(n => '<sup>†</sup>' + esc(n)).join(' ')}</p></section>`;
+<p class="caption" id="rank-note">${caption} ${footnotes}</p></section>`;
 }
 
 export function zhPage(data, site) {
@@ -92,7 +100,7 @@ export function zhPage(data, site) {
 <link rel="alternate" hreflang="zh-CN" href="${url}">
 <link rel="alternate" hreflang="x-default" href="${site}/">
 <meta name="theme-color" content="white">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261210-hydesign"><link rel="stylesheet" href="/zh/style.css?v=20261210-hydesign">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11"><link rel="stylesheet" href="/zh/style.css?v=20261213-v11">
 <script type="application/ld+json">
 ${JSON.stringify({'@context':'https://schema.org', '@graph':graph}, null, 2).replaceAll('<','\\u003c')}
 </script></head><body>

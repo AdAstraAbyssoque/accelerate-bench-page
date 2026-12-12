@@ -3,25 +3,32 @@ export const format = (value, key) => key === 'gm' ? `${value.toFixed(2)}×` : `
 
 const icons = {
   Claude: 'claude-color', DeepSeek: 'deepseek-color', Hy: 'hunyuan-color', GLM: 'zai',
-  Kimi: 'kimi', Grok: 'grok', Gemini: 'gemini-color', GPT: 'openai'
+  Kimi: 'kimi', Grok: 'grok', Gemini: 'gemini-color', GPT: 'openai', MiniMax: 'minimax-color'
 };
 
 export function modelIcon(name, root = '') {
   const family = Object.keys(icons).find(prefix => name.startsWith(prefix));
-  if (!family) return '<span class="model-icon letter" aria-hidden="true">G</span>';
+  if (!family) return `<span class="model-icon letter" aria-hidden="true">${esc(name[0] || '?')}</span>`;
   return `<img class="model-icon" src="${root}assets/models/${icons[family]}.svg" alt="" width="20" height="20">`;
 }
 
-export function modelLabel(name, stopped = [], root = '', stoppedNote) {
-  const note = stoppedNote ?? `The provider's safety system stopped the runs on ${stopped.join(', ')}; they count as failures.`;
-  const mark = stopped.length ? `<sup class="model-mark" title="${esc(note)}">†</sup>` : '';
-  return `<span class="model-label">${modelIcon(name, root)}<span>${esc(name)}${mark}</span></span>`;
+export function modelLabel(name, stopped = [], root = '', stoppedNote, runs = 1, runsNote) {
+  const marks = [];
+  if (stopped.length) {
+    const note = stoppedNote ?? `The provider's safety system stopped the runs on ${stopped.join(', ')}; they count as failures.`;
+    marks.push(`<sup class="model-mark" title="${esc(note)}">†</sup>`);
+  }
+  if (runs > 1) {
+    const note = runsNote ?? `Post-paper v1.1 addition reporting the ${runs}-run mean under pinned single-CCX EPYC 9K84 verification.`;
+    marks.push(`<sup class="model-mark" title="${esc(note)}">‡</sup>`);
+  }
+  return `<span class="model-label">${modelIcon(name, root)}<span>${esc(name)}${marks.join('')}</span></span>`;
 }
 
-export function rankRow(model, index, {root = '', stoppedNote} = {}) {
+export function rankRow(model, index, {root = '', stoppedNote, runsNote} = {}) {
   const score = `<span class="score-cell" style="--fill:${model.score}%"><strong>${format(model.score, 'score')}</strong></span>`;
   const metrics = ['gm', 'a125', 'a2'].map(key => `<td>${format(model[key], key)}</td>`).join('');
-  return `<tr><td>${String(index + 1).padStart(2, '0')}</td><td>${modelLabel(model.name, model.stopped_tasks, root, stoppedNote)}</td><td>${esc(model.harness)}</td><td>${score}</td>${metrics}</tr>`;
+  return `<tr><td>${String(index + 1).padStart(2, '0')}</td><td>${modelLabel(model.name, model.stopped_tasks, root, stoppedNote, model.runs, runsNote)}</td><td>${esc(model.harness)}</td><td>${score}</td>${metrics}</tr>`;
 }
 
 export function taskCard(task, index, linkLabel) {
@@ -46,7 +53,7 @@ export function taskResults(task, models, root = '') {
     if (task.stopped_agents?.includes(model.name)) {
       result = 'Stopped by the provider’s safety system (scored as a failure)';
     }
-    return `<tr><td>${modelLabel(model.name, [], root)}</td><td>${result}</td></tr>`;
+    return `<tr><td>${modelLabel(model.name, [], root, undefined, model.runs)}</td><td>${result}</td></tr>`;
   });
-  return `<h3>Reported runtime-saving reward</h3><p class="caption">First-run rewards on benchmark v1.1, from the data behind paper Table 1, rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody>${rows.join('\n')}</tbody></table></div>`;
+  return `<h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody>${rows.join('\n')}</tbody></table></div>`;
 }

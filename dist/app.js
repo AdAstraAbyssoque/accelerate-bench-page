@@ -1,4 +1,4 @@
-import {esc, format, modelIcon, modelLabel, rankRow, taskCard, taskMeta, taskResults} from './render.mjs?v=20261210-hydesign';
+import {esc, format, modelIcon, modelLabel, rankRow, taskCard, taskMeta, taskResults} from './render.mjs?v=20261213-v11';
 const $ = selector => document.querySelector(selector);
 const shortAreas = ['Molecules & materials','Fluids & atmosphere','Transport & astronomy','Bioinformatics','Numerics & graphs','Quantum circuits','Machine learning','Scientific I/O'];
 const sortLabels = {score:'Score@1',gm:'GM',a125:'A₁.₂₅',a2:'A₂'};
@@ -14,6 +14,7 @@ function vendorId(name) {
  if (name.startsWith('GLM')) return 'glm';
  if (name.startsWith('Grok')) return 'xai';
  if (name.startsWith('Gemini')) return 'gemini';
+ if (name.startsWith('MiniMax')) return 'spare-3';
  return 'other';
 }
 
@@ -38,7 +39,7 @@ function renderResults() {
  $('#rank-rows').innerHTML=rows.map(rankRow).join('');
  const max=Math.max(...rows.map(m=>m[metric]));
  const colors = vendorBarColors(rows);
- $('#leaderboard-chart').innerHTML=rows.map((m,i)=>`<div class="bar-row">${modelLabel(m.name,m.stopped_tasks)}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${m[metric]/max*100}%;--bar-color:${colors[i]}"></div></div><span class="bar-value">${format(m[metric],metric)}</span></div>`).join('');
+ $('#leaderboard-chart').innerHTML=rows.map((m,i)=>`<div class="bar-row">${modelLabel(m.name,m.stopped_tasks,'',undefined,m.runs)}<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${m[metric]/max*100}%;--bar-color:${colors[i]}"></div></div><span class="bar-value">${format(m[metric],metric)}</span></div>`).join('');
  document.querySelectorAll('[data-sort]').forEach(b=>{const selected=b.dataset.sort===metric;b.parentElement.removeAttribute('aria-sort');if(selected)b.parentElement.setAttribute('aria-sort','descending');b.textContent=sortLabels[b.dataset.sort]+(selected?' ↓':' ↕');});
  $('#metric').value=metric;
 }
