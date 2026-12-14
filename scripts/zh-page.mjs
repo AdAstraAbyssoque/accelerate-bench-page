@@ -57,7 +57,8 @@ function leaderboard(data) {
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rank-title"><table aria-labelledby="rank-title" aria-describedby="rank-note">
 <thead><tr>${ui.headers.split('、').map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
 <tbody id="rank-rows">${rows.join('\n')}</tbody></table></div>
-<p class="caption" id="rank-note">${caption} ${footnotes}</p></section>`;
+<p class="caption" id="rank-note">${caption} ${footnotes}</p>
+<p class="caption"><strong>评测说明与共建邀请：</strong>${esc(ui.community_note).replace('bliu690@connect.hkust-gz.edu.cn', '<a href="mailto:bliu690@connect.hkust-gz.edu.cn">bliu690@connect.hkust-gz.edu.cn</a>')}</p></section>`;
 }
 
 export function zhPage(data, site) {
