@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fluidity optimization task | Accelerate Bench</title>
-<meta name="description" content="Fluidity simulates heat evolution on a distributed mesh and tracks detectors through a restart. Results of 20 coding agents.">
+<meta name="description" content="Fluidity simulates heat evolution on a distributed mesh and tracks detectors through a restart. Results of 21 coding agents.">
 <link rel="canonical" href="https://acceleratebench.com/tasks/fluidity-heat-checkpoint/">
 <meta name="theme-color" content="white">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11">
@@ -15,7 +15,7 @@
       "@id": "https://acceleratebench.com/tasks/fluidity-heat-checkpoint/",
       "url": "https://acceleratebench.com/tasks/fluidity-heat-checkpoint/",
       "name": "Fluidity optimization task | Accelerate Bench",
-      "description": "Fluidity simulates heat evolution on a distributed mesh and tracks detectors through a restart. Results of 20 coding agents.",
+      "description": "Fluidity simulates heat evolution on a distributed mesh and tracks detectors through a restart. Results of 21 coding agents.",
       "isPartOf": {
         "@id": "https://acceleratebench.com/#website"
       },
@@ -55,7 +55,8 @@
 <div class="task-contract"><div><h2>Workload</h2><p>The heat case redistributes a mesh before a discontinuous Galerkin solve. The checkpoint case generates a mesh, runs the simulation and resumes the detectors in a fresh process.</p></div>
 <div><h2>Correctness</h2><p>Mesh topology, fields and statistics must agree with the reference. Mesh, halo and detector checkpoints must match, and the unmodified solver must recover the same result.</p></div>
 <div><h2>Timing</h2><p>Heat timing includes redistribution and the solve. Checkpoint timing includes mesh generation, the initial run and its restart.</p></div></div>
-<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>40.1%</td></tr>
+<section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.3 Astra</span></span></td><td>36.6%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>40.1%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/gemini-color.svg" alt="" width="20" height="20"><span>Gemini-4-Neon<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>33.8%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Opus 5.5</span></span></td><td>32.2%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/minimax-color.svg" alt="" width="20" height="20"><span>MiniMax-M4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>29.3%</td></tr>

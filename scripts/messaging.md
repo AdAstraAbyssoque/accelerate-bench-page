@@ -6,7 +6,7 @@ Accelerate Bench is a long-horizon coding agent benchmark in which agents have u
 
 ### Short description
 
-Accelerate Bench has 32 CPU tasks from scientific computing, adapted from applications such as GROMACS, LAMMPS, Quantum ESPRESSO, OpenFOAM and the ICON weather and climate model, and from six supercomputing competitions. They span eight areas, including molecular simulation, atmosphere and ocean modeling, bioinformatics and quantum circuits. Each gives a coding agent a working program, a fixed workload and rules on what it may change. Within an eight-hour budget, the agent can measure where time goes, change code, build or runtime settings, and test candidates with public tests. A hidden verifier then checks the final program on private inputs and times the end-to-end workflow. On version 1.1, most programs from 20 coding agents stayed correct; what separated the agents was how much faster they made the applications.
+Accelerate Bench has 32 CPU tasks from scientific computing, adapted from applications such as GROMACS, LAMMPS, Quantum ESPRESSO, OpenFOAM and the ICON weather and climate model, and from six supercomputing competitions. They span eight areas, including molecular simulation, atmosphere and ocean modeling, bioinformatics and quantum circuits. Each gives a coding agent a working program, a fixed workload and rules on what it may change. Within an eight-hour budget, the agent can measure where time goes, change code, build or runtime settings, and test candidates with public tests. A hidden verifier then checks the final program on private inputs and times the end-to-end workflow. On version 1.1, most programs from 21 coding agents stayed correct; what separated the agents was how much faster they made the applications.
 
 ## 中文
 
@@ -25,7 +25,7 @@ Accelerate Bench 是一个面向科学计算的长时程编程智能体（Coding
 
 ### 简介
 
-Accelerate Bench 包含 32 个科学计算方向的 CPU 优化任务，改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 和 ICON 天气气候模式等应用以及六项超算竞赛，覆盖分子模拟、大气与海洋模拟、生物信息、量子线路等 8 个领域。每个任务给编程智能体一份能正常运行的程序、一个固定的计算负载，以及允许修改的范围。在最长 8 小时的预算内，智能体可以测量时间花在哪里，修改代码、编译或运行设置，并用公开测试检验候选版本。运行结束后，隐藏的验证器在私有输入上检查最终程序，并对端到端流程计时。在 1.1 版上，20 个编程智能体的大多数程序都保持了正确，拉开差距的是它们把应用提速了多少。
+Accelerate Bench 包含 32 个科学计算方向的 CPU 优化任务，改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 和 ICON 天气气候模式等应用以及六项超算竞赛，覆盖分子模拟、大气与海洋模拟、生物信息、量子线路等 8 个领域。每个任务给编程智能体一份能正常运行的程序、一个固定的计算负载，以及允许修改的范围。在最长 8 小时的预算内，智能体可以测量时间花在哪里，修改代码、编译或运行设置，并用公开测试检验候选版本。运行结束后，隐藏的验证器在私有输入上检查最终程序，并对端到端流程计时。在 1.1 版上，21 个编程智能体的大多数程序都保持了正确，拉开差距的是它们把应用提速了多少。
 
 ### 关键发现
 
@@ -66,7 +66,7 @@ SWE-bench 让智能体解决真实的 GitHub issue，以仓库测试是否通过
 
 #### 评测了哪些智能体？谁得分最高？
 
-1.1 版目前收录了 20 个编程智能体（含论文表 1 的 16 个单次评测智能体，以及标有 ‡ 的 4 个论文后新增 3 次评测均值智能体），每个都是模型加运行框架的组合：GPT-6 Astra、GPT-6.1 Sol 和 GPT-6.1 Terra 使用 Codex，其余模型使用 Claude Code。使用 Claude Code 的 Claude Sonnet 5.5 得分最高，为 67.4%；其次是 Gemini-4-Neon（64.3%，3 次均值）与 Claude Opus 5.5（59.4%，有 3 次运行被模型提供方的安全系统中止，按失败计）。完整排行榜见 acceleratebench.com。
+1.1 版目前收录了 21 个编程智能体（含论文表 1 的 16 个单次评测智能体、论文后新增单次评测的 GPT-6.3 Astra，以及标有 ‡ 的 4 个论文后新增 3 次评测均值智能体），每个都是模型加运行框架的组合：GPT-6.3 Astra、GPT-6 Astra、GPT-6.1 Sol 和 GPT-6.1 Terra 使用 Codex，其余模型使用 Claude Code。使用 Codex（max 推理强度）的 GPT-6.3 Astra 得分最高，为 72.0%；其次是 Claude Sonnet 5.5（67.4%）与 Gemini-4-Neon（64.3%，3 次均值）。完整排行榜见 acceleratebench.com。
 
 #### 包含哪些科学计算应用？
 

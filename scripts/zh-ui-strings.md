@@ -8,7 +8,7 @@
 | tasks | 任务列表 | results.json 的 tasks；T12 任务卡第 1 项 |
 | paper | 论文 | messaging.md 中文 FAQ；官网 paper.html |
 | headers | #、模型、运行框架、Score@1、GM、A₁.₂₅、A₂ | T12 任务卡指定表头；论文 §4 表 1，第 6 页；results.json 的 models[].name、harness、score、gm、a125、a2 |
-| caption | 基准 v{version} · 共 {agents} 个智能体、{tasks} 个任务（含论文表 {table} 的 16 个单次运行智能体，以及标有 ‡ 的 {post_paper} 个论文后新增 3 次运行均值智能体），所有最终程序均在固定物理核环境下独立验证计分。Score@1 和 Aτ 用百分比表示，GM 用倍数表示。每个智能体由模型和运行框架组成，推理强度均设为 high。结果错误或没有提速时，奖励记为零。{omitted} 的 v{version} 运行尚未完成，未列入表中。 | 首页 #leaderboard 的 caption；论文 §3–4，第 5–6 页；results.json 的 sources.leaderboard、selection.benchmark_version、models、tasks、metric_note、selection.not_listed |
+| caption | 基准 v{version} · 共 {agents} 个智能体、{tasks} 个任务（含论文表 {table} 的 16 个单次运行智能体、新增单次运行的 GPT-6.3 Astra，以及标有 ‡ 的 {post_paper} 个论文后新增 3 次运行均值智能体），所有最终程序均在固定物理核环境下独立验证计分。Score@1 和 Aτ 用百分比表示，GM 用倍数表示。每个智能体由模型和运行框架组成，推理强度设为 high（GPT-6.3 Astra 为 max）。结果错误或没有提速时，奖励记为零。{omitted} 的 v{version} 运行尚未完成，未列入表中。 | 首页 #leaderboard 的 caption；论文 §3–4，第 5–6 页；results.json 的 sources.leaderboard、selection.benchmark_version、models、tasks、metric_note、selection.not_listed |
 | stopped | 模型提供方的安全系统中止了 {model} 在 {stopped} 上的运行，这些运行按失败计，奖励为零。该智能体在其余 {remaining} 个任务上的得分为 {score}%。 | 首页 #leaderboard 的 † 脚注；论文 §4 表 1，第 6 页；results.json 的 models[].stopped_tasks、tasks、selection.score_on_other_tasks |
 | post_paper_note | 论文后新增的 v{version} 评测结果（{models}），在物理核绑定单 CCX AMD EPYC 9K84 环境下每题独立运行 3 次取均值。 | 首页 #leaderboard 的 ‡ 脚注；results.json 的 selection.post_paper_3run_models |
 | Molecular simulation & electronic structure | 分子模拟与电子结构 | messaging.md 中文 FAQ；results.json 的 areas |
