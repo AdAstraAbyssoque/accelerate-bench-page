@@ -60,7 +60,7 @@ for (const task of tasks) {
 mkdirSync(new URL('zh/', dist), {recursive: true});
 writeFileSync(new URL('zh/index.html', dist), zhPage(data, site));
 writeFileSync(new URL('llms.txt', dist), llmsText(data, site));
-const pageDate = '2026-12-14';
+const pageDate = '2026-12-15';
 const sitemapEntries = [
   ['/', pageDate], ['/zh/', pageDate], ['/paper.html', pageDate], ['/assets/accelerate-bench.pdf', '2026-11-16'],
   ...tasks.map(task => [taskPath(task), pageDate])

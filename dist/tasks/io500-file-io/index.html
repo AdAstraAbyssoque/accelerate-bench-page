@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IO500-derived optimization task | Accelerate Bench</title>
-<meta name="description" content="The IO500-derived task exercises parallel file I/O and filesystem metadata operations. Results of 21 coding agents, with the workload and correctness checks.">
+<meta name="description" content="The IO500-derived task exercises parallel file I/O and filesystem metadata operations. Results of 22 coding agents, with the workload and correctness checks.">
 <link rel="canonical" href="https://acceleratebench.com/tasks/io500-file-io/">
 <meta name="theme-color" content="white">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/hydesign-theme.css"><link rel="stylesheet" href="/style.css?v=20261213-v11">
@@ -15,7 +15,7 @@
       "@id": "https://acceleratebench.com/tasks/io500-file-io/",
       "url": "https://acceleratebench.com/tasks/io500-file-io/",
       "name": "IO500-derived optimization task | Accelerate Bench",
-      "description": "The IO500-derived task exercises parallel file I/O and filesystem metadata operations. Results of 21 coding agents, with the workload and correctness checks.",
+      "description": "The IO500-derived task exercises parallel file I/O and filesystem metadata operations. Results of 22 coding agents, with the workload and correctness checks.",
       "isPartOf": {
         "@id": "https://acceleratebench.com/#website"
       },
@@ -58,6 +58,7 @@
 <section id="task-results"><h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody><tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.3 Astra</span></span></td><td>1.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Sonnet 5.5</span></span></td><td>41.9%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/gemini-color.svg" alt="" width="20" height="20"><span>Gemini-4-Neon<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>11.7%</td></tr>
+<tr><td><span class="model-label"><img class="model-icon" src="/assets/models/deepseek-color.svg" alt="" width="20" height="20"><span>DeepSeek-V4.1-Flash-1214<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>2.0%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/claude-color.svg" alt="" width="20" height="20"><span>Claude Opus 5.5</span></span></td><td>44.2%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/minimax-color.svg" alt="" width="20" height="20"><span>MiniMax-M4<sup class="model-mark" title="Post-paper v1.1 addition reporting the 3-run mean under pinned single-CCX EPYC 9K84 verification.">‡</sup></span></span></td><td>1.8%</td></tr>
 <tr><td><span class="model-label"><img class="model-icon" src="/assets/models/openai.svg" alt="" width="20" height="20"><span>GPT-6.1 Sol</span></span></td><td>6.4%</td></tr>
