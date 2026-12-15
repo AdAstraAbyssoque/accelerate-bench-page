@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry-1.outputs.page_url || steps.deployment-retry-2.outputs.page_url || steps.deployment-retry-3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - name: Render homepage, task pages and sitemap
@@ -28,4 +28,32 @@ jobs:
           path: dist
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # deploy-pages@v4 lists this run's artifacts once and can fail with
+      # "No artifacts named github-pages" while the just-uploaded artifact is
+      # not visible in that listing yet. Retry only the deploy, after a pause;
+      # uploading again would create a second github-pages artifact.
+      - name: Pause before deploy retry 1
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 5
+      - name: Deploy (retry 1)
+        id: deployment-retry-1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Pause before deploy retry 2
+        if: steps.deployment-retry-1.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy (retry 2)
+        id: deployment-retry-2
+        if: steps.deployment-retry-1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Pause before deploy retry 3
+        if: steps.deployment-retry-2.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy (retry 3)
+        id: deployment-retry-3
+        if: steps.deployment-retry-2.outcome == 'failure'
         uses: actions/deploy-pages@v4
