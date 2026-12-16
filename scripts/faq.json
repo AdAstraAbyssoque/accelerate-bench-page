@@ -17,7 +17,7 @@
   },
   {
     "question": "What does Score@1 mean, and does it include compile time?",
-    "answer": "A task's reward is the fraction of baseline runtime the final program saves: a correct 2× speedup earns 0.5, and an incorrect program or one without a valid runtime earns zero. Score@1 averages this reward over the 32 tasks, with one scored run per task. Timing follows each task's workflow and excludes one-time setup and build steps; build time is reported separately."
+    "answer": "A task's reward is the fraction of baseline runtime the final program saves: a correct 2× speedup earns 0.5, and an incorrect program or one without a valid runtime earns zero. Score@1 averages this reward over the 32 tasks, with one scored run per task (or the 3-run mean for post-paper ‡ additions). Timing follows each task's workflow and excludes one-time setup and build steps; build time is reported separately."
   },
   {
     "question": "Which agents have been evaluated, and which scored highest?",

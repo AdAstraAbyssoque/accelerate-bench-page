@@ -55,5 +55,5 @@ export function taskResults(task, models, root = '') {
     }
     return `<tr><td>${modelLabel(model.name, [], root, undefined, model.runs)}</td><td>${result}</td></tr>`;
   });
-  return `<h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 (first-run from paper Table 1; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody>${rows.join('\n')}</tbody></table></div>`;
+  return `<h3>Reported runtime-saving reward</h3><p class="caption">Rewards on benchmark v1.1 across all 22 agents (1-run for paper Table 1 and GPT-6.3 Astra; ‡ indicates 3-run mean for post-paper additions), rounded to one decimal. Failed correctness is distinct from a correct result with zero speedup reward.</p><div class="table-scroll"><table><thead><tr><th scope="col">Agent model</th><th scope="col">Reward</th></tr></thead><tbody>${rows.join('\n')}</tbody></table></div>`;
 }
